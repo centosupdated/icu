@@ -2,7 +2,7 @@
 
 Name:      icu
 Version:   60.3
-Release:   1%{?dist}
+Release:   2%{?dist}
 Summary:   International Components for Unicode
 
 License:   MIT and UCD and Public Domain
@@ -20,6 +20,8 @@ Patch5: icuinfo-man.patch
 Patch6: negative-daylight-savings.patch
 Patch100: armv7hl-disable-tests.patch
 Patch101: icu-covscan.patch
+Patch200: ICU-13634-Adding-integer-overflow-logic-to-ICU4C-num.patch
+Patch201: ICU-20958-Prevent-SEGV_MAPERR-in-append.patch
 
 %description
 Tools and utilities for developing with icu.
@@ -67,6 +69,8 @@ BuildArch: noarch
 %patch100 -p1 -b .armv7hl-disable-tests.patch
 %endif
 %patch101 -p1 -b .covscan
+%patch200 -p2 -b .ICU-13634
+%patch201 -p1 -b .ICU-20958
 
 %build
 pushd source
@@ -190,6 +194,11 @@ LD_LIBRARY_PATH=lib:stubdata:tools/ctestfw:$LD_LIBRARY_PATH bin/uconv -l
 
 
 %changelog
+* Tue Mar 03 2020 Mike FABIAN <mfabian@redhat.com> - 60.3-2
+- Apply ICU-13634-Adding-integer-overflow-logic-to-ICU4C-num.patch
+- Apply ICU-20958-Prevent-SEGV_MAPERR-in-append.patch
+- Resolves: rhbz#1808238
+
 * Tue May 07 2019 Mike FABIAN <mfabian@redhat.com> - 60.3-1
 - Update to 60.3 maintenance release including support for new Japanese era Reiwa (令和).
 - Resolves: rhbz#1677093
